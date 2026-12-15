@@ -527,7 +527,7 @@ function formatLongDate(dateStr) {
 
 /* ============== App settings (theme, map style, party colours) ============== */
 const SETTINGS_KEY = 'riding-app-settings';
-const REPO_URL = ''; // e.g. 'https://github.com/yourname/riding-tracker' -- shown in Settings > About
+const REPO_URL = 'https://github.com/nolifejordan/RidingTracker'; // shown in Settings > About
 const DEFAULT_SETTINGS = { theme: 'dark', opacity: 0.45, weight: 2.2, partyColors: {} };
 let settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
 
@@ -784,7 +784,7 @@ async function buildPopupContent(feature, level) {
 
   let html = `<div class="popup-title">${name}</div>`;
   if (entry) {
-    html += `<div class="popup-sub">${entry.rep || '—'} (${repLabel}) · ${entry.party || '—'}${entry.termStart ? ' · since ' + entry.termStart : ''}</div>`;
+    html += `<div class="popup-sub">${entry.rep || '—'} (${repLabel}${entry.elect ? ', elect' : ''}) · ${entry.party || '—'}${entry.termStart ? (entry.elect ? ' · takes office ' : ' · since ') + entry.termStart : ''}</div>`;
     if (userEntry && userEntry.notes) html += `<div class="popup-notes">${userEntry.notes}</div>`;
   } else {
     html += `<div class="popup-sub placeholder">Vacant / no data yet</div>`;
@@ -1009,7 +1009,7 @@ async function updateRidingInfo(lat, lon) {
       const feature = matches[0];
       const entry = getEntry('usHouse', ridingSlug(feature, 'usHouse'), userData);
       nameEl.textContent = ridingDisplayName(feature, 'usHouse'); nameEl.classList.remove('placeholder');
-      detailEl.textContent = entry ? `${entry.rep || 'Vacant'} · ${entry.party || '—'}` : 'No data';
+      detailEl.textContent = entry ? `${entry.rep || 'Vacant'}${entry.elect && entry.rep ? ' (elect)' : ''} · ${entry.party || '—'}` : 'No data';
     } else { nameEl.textContent = 'Outside mapped area'; nameEl.classList.add('placeholder'); detailEl.textContent = ''; }
   }
 
@@ -1246,7 +1246,7 @@ async function renderCustomList() {
     const e = entries[slug];
     const sub = e.senators
       ? e.senators.map(senatorWithParty).join(' · ')
-      : `${e.rep || '—'} · ${e.party || '—'}${e.termStart ? ' · since ' + e.termStart : ''}`;
+      : `${e.rep || '—'}${e.elect ? ' (elect)' : ''} · ${e.party || '—'}${e.termStart ? (e.elect ? ' · takes office ' : ' · since ') + e.termStart : ''}`;
     const row = document.createElement('div');
     row.className = 'entry-item';
     row.innerHTML = `

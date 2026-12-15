@@ -1,5 +1,5 @@
 // Bumping CACHE_NAME forces a refresh of all cached files on next load.
-const CACHE_NAME = 'riding-tracker-v5';
+const CACHE_NAME = 'riding-tracker-v6';
 
 const APP_SHELL = [
   './index.html',
